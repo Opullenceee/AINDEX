@@ -2,6 +2,8 @@
  
 **The AI Index. Find the right AI for what you want to do.**
  
+**Live site: [https://opullenceee.github.io/AINDEX/](https://opullenceee.github.io/AINDEX/)**
+ 
 AINDEX is a searchable directory of the AI ecosystem. It brings AI tools, models, APIs, agents and open-source projects into one place, organized around the task you are trying to get done instead of the brand names you already know.
  
 ## Why AINDEX
@@ -78,7 +80,7 @@ AINDEX has no accounts. Your favorites, recently viewed tools, comparison select
 - More curated collections
 ## Feedback
  
-Suggestions and corrections are welcome. Use the **Submit a Tool** page on the site to request a new listing or flag an entry that needs updating.
+Suggestions and corrections are welcome. Visit the live site at [opullenceee.github.io/AINDEX](https://opullenceee.github.io/AINDEX/). Use the **Submit a Tool** page on the site to request a new listing or flag an entry that needs updating.
  
 ## Copyright
  
