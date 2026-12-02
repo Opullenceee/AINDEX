@@ -1,6 +1,6 @@
 # AINDEX
  
-**The AIndex. Find the right AI for what you want to do.**
+**The AINDEX. Find the right AI for what you want to do.**
  
 **Live site: [https://opullenceee.github.io/AINDEX/](https://opullenceee.github.io/AINDEX/)**
  
