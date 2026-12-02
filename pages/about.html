@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About | AINDEX</title>
+<meta name="description" content="What AINDEX is, how it's organized, and how its data is maintained." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="breadcrumbs wrap"><a href="../index.html">AINDEX</a> / About</div>
+  <div class="wrap" style="padding:28px 0 60px;max-width:760px;">
+    <h1 class="serif" style="font-size:clamp(32px,5vw,54px);">What is AINDEX?</h1>
+    <p style="margin-top:22px;color:var(--text-muted);font-size:16px;line-height:1.8;">
+      AINDEX is an organized index of the rapidly growing AI ecosystem. It helps people discover AI products,
+      models, APIs, agents, platforms and open-source technologies based on what they actually want to accomplish , 
+      not just by chatbot brand name.
+    </p>
+
+    <div class="detail-block" style="margin-top:48px;">
+      <h3>Mission</h3>
+      <p style="color:var(--text-muted);font-size:15px;line-height:1.8;">Make the AI ecosystem easier to explore, by organizing it around tasks and capabilities instead of marketing categories.</p>
+    </div>
+
+    <div class="detail-block">
+      <h3>How it works</h3>
+      <p style="color:var(--text-muted);font-size:15px;line-height:1.8;">
+        AINDEX organizes AI by capability, category, model, platform and use case. Every entry links products to
+        the models they use and the providers behind them, so you can trace a tool back to what actually powers it.
+        Search interprets both exact names and plain-language descriptions of a task, and results can be filtered by
+        pricing, openness, API availability, deployment and more.
+      </p>
+    </div>
+
+    <div class="detail-block">
+      <h3>Data</h3>
+      <p style="color:var(--text-muted);font-size:15px;line-height:1.8;">
+        AI information changes quickly. Every entry carries a "last verified" note, and fields that can't be reliably confirmed
+        are left out rather than guessed. Entries should be reviewed and updated
+        regularly as products, pricing and licensing change.
+      </p>
+    </div>
+
+    <div class="detail-block">
+      <h3>What's next</h3>
+      <p style="color:var(--text-muted);font-size:15px;line-height:1.8;">
+        The current search matches names, categories, tags and a small set of intent keywords. The architecture is
+        built so that layer can later be replaced with a semantic-search backend, one that could take a request like
+        "something free that turns a PDF into flashcards" and resolve it to intent (education), input (PDF), output
+        (flashcards) and requirement (free) automatically.
+      </p>
+    </div>
+
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="discover.html">Explore AINDEX</a>
+      <a class="btn btn-glass" href="submit.html">Submit a Tool</a>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../data/categories.js"></script>
+<script src="../data/products.js"></script>
+<script src="../data/models.js"></script>
+<script src="../data/providers.js"></script>
+<script src="../data/collections.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/ui.js"></script>
+<script>window.AINDEX_UI.renderNav("About"); window.AINDEX_UI.renderFooter();</script>
+</body>
+</html>

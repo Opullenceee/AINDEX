@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Submit a Tool | AINDEX</title>
+<meta name="description" content="Suggest an AI tool for inclusion in the AINDEX directory." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="breadcrumbs wrap"><a href="../index.html">AINDEX</a> / Submit a Tool</div>
+  <div class="wrap" style="padding:28px 0 80px;max-width:640px;">
+    <h1 class="serif" style="font-size:clamp(30px,4.5vw,46px);">Submit a Tool</h1>
+    <p class="section-sub" style="margin-top:10px;">
+      This sends a request, not a publish; every submission is reviewed before it's added to AINDEX.
+    </p>
+
+    <form id="submit-form" style="margin-top:32px;display:grid;gap:18px;">
+      <div class="field">
+        <label for="s-name">Tool name</label>
+        <input id="s-name" required />
+      </div>
+      <div class="field">
+        <label for="s-website">Website</label>
+        <input id="s-website" type="url" required placeholder="https://" />
+      </div>
+      <div class="field">
+        <label for="s-company">Company</label>
+        <input id="s-company" />
+      </div>
+      <div class="field">
+        <label for="s-category">Category</label>
+        <select id="s-category" class="field-select"></select>
+      </div>
+      <div class="field">
+        <label for="s-description">Description</label>
+        <textarea id="s-description" required></textarea>
+      </div>
+      <div class="field">
+        <label for="s-type">Type</label>
+        <select id="s-type" class="field-select">
+          <option>Tool</option><option>Website</option><option>Model</option><option>API</option>
+          <option>Agent</option><option>Platform</option><option>Open Source</option><option>Local AI</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:22px;">
+        <label class="filter-option"><input type="checkbox" id="s-api" /> Has an API</label>
+        <label class="filter-option"><input type="checkbox" id="s-open-source" /> Open source</label>
+      </div>
+      <div class="field">
+        <label for="s-platforms">Platforms (comma separated)</label>
+        <input id="s-platforms" placeholder="Web, iOS, Android…" />
+      </div>
+      <div class="field">
+        <label for="s-email">Contact email</label>
+        <input id="s-email" type="email" required />
+      </div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start;">Submit for review</button>
+    </form>
+
+    <div id="submit-confirm" style="display:none;margin-top:24px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);font-size:14px;color:var(--text-muted);">
+      Thanks, your submission has been queued for review. It won't appear in AINDEX automatically.
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="../data/categories.js"></script>
+<script src="../data/products.js"></script>
+<script src="../data/models.js"></script>
+<script src="../data/providers.js"></script>
+<script src="../data/collections.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/ui.js"></script>
+<script>
+  window.AINDEX_UI.renderNav("");
+  window.AINDEX_UI.renderFooter();
+
+  emailjs.init({
+    publicKey: "0gCQESPHcIFhiMKwF"
+  });
+
+  const catSelect = document.getElementById("s-category");
+  catSelect.innerHTML = window.AINDEX.CATEGORIES.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
+
+  const form = document.getElementById("submit-form");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const originalButtonText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+
+    const templateParams = {
+      tool_name: document.getElementById("s-name").value.trim(),
+      website: document.getElementById("s-website").value.trim(),
+      company: document.getElementById("s-company").value.trim(),
+      category: catSelect.options[catSelect.selectedIndex]?.text || catSelect.value,
+      description: document.getElementById("s-description").value.trim(),
+      type: document.getElementById("s-type").value,
+      has_api: document.getElementById("s-api").checked ? "Yes" : "No",
+      open_source: document.getElementById("s-open-source").checked ? "Yes" : "No",
+      platforms: document.getElementById("s-platforms").value.trim(),
+      contact_email: document.getElementById("s-email").value.trim()
+    };
+
+    try {
+      await emailjs.send(
+        "service_hvncgqu",
+        "template_36u1rvz",
+        templateParams
+      );
+
+      form.style.display = "none";
+      document.getElementById("submit-confirm").style.display = "block";
+      window.AINDEX_UI.showToast("Submission sent successfully");
+    } catch (err) {
+      console.error("EmailJS submission failed:", err);
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText;
+      window.AINDEX_UI.showToast("Could not send submission. Please try again.");
+    }
+  });
+</script>
+</body>
+</html>

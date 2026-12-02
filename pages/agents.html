@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Agents | AINDEX</title>
+<meta name="description" content="Directory of autonomous and semi-autonomous AI agents: coding agents, research agents, business agents and more." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="breadcrumbs wrap"><a href="../index.html">AINDEX</a> / Agents</div>
+  <div class="wrap" style="padding:28px 0 8px;">
+    <h1 class="serif" style="font-size:clamp(30px,4.5vw,48px);">AI Agents</h1>
+    <p class="section-sub" style="margin-top:10px;">Systems that carry out multi-step tasks with some degree of autonomy, from coding agents to workflow orchestrators.</p>
+  </div>
+  <div class="wrap" style="padding-top:20px;">
+    <div class="pill-scroll" id="type-pills" style="margin-bottom:22px;"></div>
+    <div class="discover-toolbar"><span class="result-count" id="result-count"></span></div>
+    <div class="grid cols-4" id="directory-grid"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../data/categories.js"></script>
+<script src="../data/products.js"></script>
+<script src="../data/models.js"></script>
+<script src="../data/providers.js"></script>
+<script src="../data/collections.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/ui.js"></script>
+<script>window.AINDEX_UI.renderNav("Agents"); window.AINDEX_UI.renderFooter();</script>
+<script>
+  const A = window.AINDEX, UI = window.AINDEX_UI;
+  const base = A.PRODUCTS.filter((p) => p.type.includes("agent"));
+  const cats = Array.from(new Set(base.flatMap((p) => p.categories))).map(A.getCategory).filter(Boolean);
+  let active = "";
+
+  function render() {
+    const list = active ? base.filter((p) => p.categories.includes(active)) : base;
+    document.getElementById("result-count").textContent = `${list.length} agent${list.length === 1 ? "" : "s"}`;
+    UI.renderCardGrid(document.getElementById("directory-grid"), list, "No agents match this filter yet.");
+  }
+
+  document.getElementById("type-pills").innerHTML =
+    `<span class="tag ${active === "" ? "on" : ""}" data-pill="">All</span>` +
+    cats.map((c) => `<span class="tag" data-pill="${c.id}">${c.name}</span>`).join("");
+  document.querySelectorAll("[data-pill]").forEach((el) => {
+    el.addEventListener("click", () => {
+      active = el.getAttribute("data-pill");
+      document.querySelectorAll("[data-pill]").forEach((x) => x.classList.remove("on"));
+      el.classList.add("on");
+      render();
+    });
+  });
+  render();
+</script>
+</body>
+</html>

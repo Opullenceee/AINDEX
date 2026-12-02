@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compare | AINDEX</title>
+<meta name="description" content="Compare AI tools side by side across pricing, API availability, open-source status, inputs, outputs and platforms." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main id="compare-app">
+  <div class="breadcrumbs wrap"><a href="../index.html">AINDEX</a> / Compare</div>
+  <div class="wrap" style="padding:28px 0 8px;">
+    <h1 class="serif" style="font-size:clamp(30px,4.5vw,48px);">Compare</h1>
+    <p class="section-sub" style="margin-top:10px;">Add up to four tools and compare them factually, feature by feature, no scores, just specifics.</p>
+  </div>
+
+  <div class="wrap" style="padding-top:24px;">
+    <div class="compare-picker" id="compare-picker"></div>
+
+    <div class="field" style="max-width:420px;margin-bottom:14px;">
+      <label for="compare-add-input">Add a tool to compare</label>
+      <input id="compare-add-input" type="text" placeholder="Search tools to add…" autocomplete="off" />
+      <div class="badge-row" id="compare-add-results" style="margin-top:6px;"></div>
+    </div>
+
+    <div id="compare-table-wrap"></div>
+
+    <div style="margin-top:22px;">
+      <button class="btn btn-ghost btn-sm" id="compare-clear">Clear Comparison</button>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../data/categories.js"></script>
+<script src="../data/products.js"></script>
+<script src="../data/models.js"></script>
+<script src="../data/providers.js"></script>
+<script src="../data/collections.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/ui.js"></script>
+<script>window.AINDEX_UI.renderNav("Compare"); window.AINDEX_UI.renderFooter();</script>
+<script src="../js/compare.js"></script>
+</body>
+</html>

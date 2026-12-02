@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Categories | AINDEX</title>
+<meta name="description" content="Browse the full AINDEX category system covering the AI ecosystem, from chat assistants to biology and drug discovery." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="breadcrumbs wrap"><a href="../index.html">AINDEX</a> / Categories</div>
+  <div class="wrap" style="padding:28px 0 8px;">
+    <h1 class="serif" style="font-size:clamp(32px,5vw,54px);">Categories</h1>
+    <p class="section-sub" style="margin-top:12px;">Every category in the AINDEX system, organized by area. A tool can belong to more than one.</p>
+  </div>
+  <div class="wrap" id="categories-groups" style="padding-bottom:80px;"></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../data/categories.js"></script>
+<script src="../data/products.js"></script>
+<script src="../data/models.js"></script>
+<script src="../data/providers.js"></script>
+<script src="../data/collections.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/ui.js"></script>
+<script>
+  window.AINDEX_UI.renderNav("Categories");
+  window.AINDEX_UI.renderFooter();
+
+  const groups = {};
+  window.AINDEX.CATEGORIES.forEach((c) => {
+    groups[c.group] = groups[c.group] || [];
+    groups[c.group].push(c);
+  });
+  const root = document.getElementById("categories-groups");
+  root.innerHTML = Object.keys(groups).map((g) => `
+    <div class="section" style="padding:40px 0;">
+      <h2 style="font-size:20px;margin-bottom:18px;">${g}</h2>
+      <div class="cat-grid">
+        ${groups[g].map((c) => `
+          <a class="cat-tile" href="category.html?id=${c.id}">
+            <h4>${c.name}</h4>
+            <p>${window.AINDEX.productsByCategory(c.id).length} indexed tools</p>
+          </a>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+</script>
+</body>
+</html>

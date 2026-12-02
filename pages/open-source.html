@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open-Source AI | AINDEX</title>
+<meta name="description" content="Directory of openly-licensed AI models, frameworks and applications you can inspect, self-host and modify." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="breadcrumbs wrap"><a href="../index.html">AINDEX</a> / Open Source</div>
+  <div class="wrap" style="padding:28px 0 8px;">
+    <h1 class="serif" style="font-size:clamp(30px,4.5vw,48px);">Open-Source AI</h1>
+    <p class="section-sub" style="margin-top:10px;">Openly licensed models, frameworks and applications. GitHub links and license information are shown where reliably known.</p>
+  </div>
+  <div class="wrap" style="padding-top:20px;">
+    <div class="pill-scroll" id="type-pills" style="margin-bottom:22px;"></div>
+    <div class="discover-toolbar"><span class="result-count" id="result-count"></span></div>
+    <div class="grid cols-4" id="directory-grid"></div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head"><div><div class="section-kicker">Models</div><h2>Open-weight models</h2></div></div>
+      <div class="grid cols-4" id="model-grid"></div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../data/categories.js"></script>
+<script src="../data/products.js"></script>
+<script src="../data/models.js"></script>
+<script src="../data/providers.js"></script>
+<script src="../data/collections.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/ui.js"></script>
+<script>window.AINDEX_UI.renderNav(""); window.AINDEX_UI.renderFooter();</script>
+<script>
+  const A = window.AINDEX, UI = window.AINDEX_UI;
+  const TYPE_GROUPS = ["model","framework","tool","agent","local-ai"];
+  const base = A.PRODUCTS.filter((p) => p.openSource);
+  let active = "";
+
+  function render() {
+    const list = active ? base.filter((p) => p.type.includes(active)) : base;
+    document.getElementById("result-count").textContent = `${list.length} project${list.length === 1 ? "" : "s"}`;
+    UI.renderCardGrid(document.getElementById("directory-grid"), list, "No open-source entries match this filter yet.");
+  }
+
+  document.getElementById("type-pills").innerHTML =
+    `<span class="tag on" data-pill="">All</span>` +
+    TYPE_GROUPS.filter((t) => base.some((p) => p.type.includes(t)))
+      .map((t) => `<span class="tag" data-pill="${t}">${t.charAt(0).toUpperCase() + t.slice(1).replace("-", " ")}</span>`).join("");
+  document.querySelectorAll("[data-pill]").forEach((el) => {
+    el.addEventListener("click", () => {
+      active = el.getAttribute("data-pill");
+      document.querySelectorAll("[data-pill]").forEach((x) => x.classList.remove("on"));
+      el.classList.add("on");
+      render();
+    });
+  });
+  render();
+
+  const modelGrid = document.getElementById("model-grid");
+  const osModels = A.MODELS.filter((m) => m.openSource);
+  modelGrid.innerHTML = osModels.map((m) => `
+    <a class="card reveal" href="model.html?id=${m.id}">
+      <div class="card-top">
+        <div class="card-logo">${UI.entityLogo(m)}</div>
+        <div><div class="card-title">${m.name}</div><div class="card-company">${(A.getProvider(m.provider)||{}).name || m.provider}</div></div>
+      </div>
+      <p class="card-desc">${m.description}</p>
+      <div class="card-meta badge-row"><span class="tag on">Open Source</span>${m.local ? '<span class="tag">Runs Locally</span>' : ''}</div>
+    </a>
+  `).join("");
+  UI.observeReveal(modelGrid);
+</script>
+</body>
+</html>

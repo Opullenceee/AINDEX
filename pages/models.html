@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Models | AINDEX</title>
+<meta name="description" content="Browse AI models by modality, license and provider, separate from the applications built on top of them." />
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="../css/style.css" />
+<link rel="stylesheet" href="../css/components.css" />
+<link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="breadcrumbs wrap"><a href="../index.html">AINDEX</a> / Models</div>
+  <div class="wrap" style="padding:28px 0 8px;">
+    <h1 class="serif" style="font-size:clamp(30px,4.5vw,48px);">Models</h1>
+    <p class="section-sub" style="margin-top:10px;">Foundation models and model families, kept separate from the applications built on top of them.</p>
+  </div>
+  <div class="wrap" style="padding-top:20px;">
+    <div class="pill-scroll" id="type-pills" style="margin-bottom:22px;"></div>
+    <div class="discover-toolbar"><span class="result-count" id="result-count"></span></div>
+    <div class="grid cols-4" id="model-grid"></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../data/categories.js"></script>
+<script src="../data/products.js"></script>
+<script src="../data/models.js"></script>
+<script src="../data/providers.js"></script>
+<script src="../data/collections.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/ui.js"></script>
+<script>window.AINDEX_UI.renderNav("Models"); window.AINDEX_UI.renderFooter();</script>
+<script>
+  const A = window.AINDEX, UI = window.AINDEX_UI;
+  const modelTypes = Array.from(new Set(A.MODELS.map((m) => m.type)));
+  let active = "";
+
+  function render() {
+    const list = active ? A.MODELS.filter((m) => m.type === active) : A.MODELS;
+    document.getElementById("result-count").textContent = `${list.length} model${list.length === 1 ? "" : "s"}`;
+    document.getElementById("model-grid").innerHTML = list.map((m) => `
+      <a class="card reveal" href="model.html?id=${m.id}">
+        <div class="card-top">
+          <div class="card-logo">${UI.entityLogo(m)}</div>
+          <div><div class="card-title">${m.name}</div><div class="card-company">${(A.getProvider(m.provider)||{}).name || m.provider || "Independent"}</div></div>
+        </div>
+        <p class="card-desc">${m.description}</p>
+        <div class="card-meta badge-row">
+          <span class="tag">${m.type}</span>
+          ${m.openSource ? '<span class="tag on">Open Source</span>' : ''}
+          ${m.local ? '<span class="tag">Runs Locally</span>' : ''}
+          ${m.apiAvailable ? '<span class="tag">API</span>' : ''}
+        </div>
+      </a>
+    `).join("") || `<div class="empty-state"><h3>No results</h3><p>No models match this filter.</p></div>`;
+    UI.observeReveal(document.getElementById("model-grid"));
+  }
+
+  document.getElementById("type-pills").innerHTML =
+    `<span class="tag on" data-pill="">All</span>` +
+    modelTypes.map((t) => `<span class="tag" data-pill="${t}">${t}</span>`).join("");
+  document.querySelectorAll("[data-pill]").forEach((el) => {
+    el.addEventListener("click", () => {
+      active = el.getAttribute("data-pill");
+      document.querySelectorAll("[data-pill]").forEach((x) => x.classList.remove("on"));
+      el.classList.add("on");
+      render();
+    });
+  });
+  render();
+</script>
+</body>
+</html>

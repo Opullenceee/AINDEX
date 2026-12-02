@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AINDEX</title>
+<meta name="description" content="Explore AI tools, models, APIs, agents and platforms across the AI ecosystem. Describe what you want to do with AI and find the right product for it." />
+<meta property="og:title" content="AINDEX" />
+<meta property="og:description" content="Explore the AI ecosystem. One index, thousands of AI tools, models, APIs and agents." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:," />
+<!-- Website Favicon -->
+<link rel="icon" type="image/png" href="favicon2.png">
+<link rel="apple-touch-icon" href="favicon2.png">
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main id="home-app">
+
+  <section class="hero">
+    <div class="hero-bg" id="hero-bg">
+      <video id="hero-video" muted playsinline preload="auto" crossorigin="anonymous"></video>
+      <canvas id="hero-canvas" style="display:none;"></canvas>
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Explore the AI ecosystem</div>
+      <h1 class="hero-title">AINDEX</h1>
+      <p class="hero-question">What do you want AI to help you with?</p>
+      <form class="hero-search liquid-glass-strong" id="hero-search-form">
+        <input id="hero-search-input" type="text" placeholder="Describe what you want to do with AI…" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+      <div class="hero-examples">
+        <button type="button" data-example-query="Create a video">Create a video</button>
+        <button type="button" data-example-query="Build a website">Build a website</button>
+        <button type="button" data-example-query="Generate an image">Generate an image</button>
+        <button type="button" data-example-query="Write code">Write code</button>
+        <button type="button" data-example-query="Analyze data">Analyze data</button>
+        <button type="button" data-example-query="Study smarter">Study smarter</button>
+        <button type="button" data-example-query="Automate work">Automate work</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-top:none;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Browse by intent</div>
+          <h2>Find AI for…</h2>
+        </div>
+      </div>
+      <div class="find-grid" id="find-grid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Fresh in the index</div>
+          <h2>Recently Added</h2>
+        </div>
+        <a class="btn btn-glass btn-sm" href="pages/discover.html?sort=recently-added">View all</a>
+      </div>
+      <div class="grid cols-4" id="recently-added-grid"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Where people are looking</div>
+          <h2>Trending Categories</h2>
+        </div>
+        <a class="btn btn-glass btn-sm" href="pages/categories.html">All categories</a>
+      </div>
+      <div class="cat-grid" id="trending-categories"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Curated by use case</div>
+          <h2>Discovery Collections</h2>
+        </div>
+      </div>
+      <div class="collection-strip" id="collections-strip"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="text-align:center;">
+      <h2 class="serif" style="font-size:clamp(28px,4vw,44px);">One index. Thousands of AI tools, models, APIs and agents.</h2>
+      <p class="section-sub" style="margin:16px auto 0;">AINDEX organizes the AI ecosystem by what you're trying to do, not just by chatbot brand name.</p>
+      <div style="margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="pages/discover.html">Explore AI</a>
+        <a class="btn btn-glass" href="pages/submit.html">Submit a Tool</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="data/categories.js"></script>
+<script src="data/products.js"></script>
+<script src="data/models.js"></script>
+<script src="data/providers.js"></script>
+<script src="data/collections.js"></script>
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/search.js"></script>
+<script>window.AINDEX_UI.renderNav(""); window.AINDEX_UI.renderFooter();</script>
+<script src="js/app.js"></script>
+<script>window.AINDEX_SEARCH.initHeroSearch();</script>
+</body>
+</html>
